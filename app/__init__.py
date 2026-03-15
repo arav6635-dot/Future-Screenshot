@@ -1,0 +1,1 @@
+"""Future Screenshot application package."""

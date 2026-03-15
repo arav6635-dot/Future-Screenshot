@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+test.py
+test.html
+test.css
+test.js
+t1.html

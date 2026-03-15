@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Future Screenshot // Scenario Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grid-overlay"></div>
+    <div id="loading_overlay" class="loading-overlay hidden" aria-live="polite">
+      <div class="loading-panel">
+        <h3>Generating Future Screenshot</h3>
+        <p id="loading_stage">Initializing pipeline...</p>
+        <div class="loading-track">
+          <div id="loading_bar" class="loading-bar"></div>
+        </div>
+        <p id="loading_pct" class="loading-pct">0%</p>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">FUTURE://SCREENSHOT <span>_SCENARIO_STUDIO</span></div>
+      <div class="online">MODEL: ONLINE</div>
+    </header>
+
+    <main class="wrap">
+      <section class="search-shell reveal">
+        <h1>SEE YEAR+3<br />BEFORE YOU BUILD</h1>
+        <p>
+          Generate press, community reactions, launch signals, and internal fallout across
+          success, failure, and acquisition timelines.
+        </p>
+
+        <form id="generator-form" class="command-row">
+          <textarea
+            id="idea"
+            name="idea"
+            rows="2"
+            placeholder="> STARTUP_IDEA (REQUIRED)"
+            required
+          ></textarea>
+          <textarea
+            id="app_concept"
+            name="app_concept"
+            rows="2"
+            placeholder="> APP_CONCEPT"
+          ></textarea>
+          <textarea
+            id="target_user"
+            name="target_user"
+            rows="2"
+            placeholder="> TARGET_USER"
+          ></textarea>
+          <textarea
+            id="founder_anxiety"
+            name="founder_anxiety"
+            rows="2"
+            placeholder="> FOUNDER_ANXIETY"
+          ></textarea>
+          <div class="action-row">
+            <button id="fill-demo" class="ghost-button" type="button">LOAD EXAMPLE</button>
+            <button id="submit-button" type="submit">EXECUTE</button>
+          </div>
+        </form>
+
+        <p class="pipeline">
+          Processing pipeline: Gemini future simulation + structured artifact synthesis.
+        </p>
+
+        <div class="capsules">
+          <article>
+            <h3>MEDIA ARTIFACTS</h3>
+            <ul>
+              <li>Fake TechCrunch article</li>
+              <li>Reddit discourse thread</li>
+              <li>Product Hunt launch page</li>
+              <li>Glassdoor review snapshot</li>
+              <li>Regret interview excerpt</li>
+            </ul>
+          </article>
+          <article>
+            <h3>SCENARIO LOGIC</h3>
+            <ul>
+              <li>Success timeline</li>
+              <li>Failure timeline</li>
+              <li>Acquisition timeline</li>
+              <li>Second-order effects</li>
+              <li>Brutal strategic truths</li>
+            </ul>
+          </article>
+          <article>
+            <h3>DECISION OUTPUT</h3>
+            <ul>
+              <li>Project positioning hook</li>
+              <li>Investor pre-build memo</li>
+              <li>Probability framing</li>
+              <li>Consequence mapping</li>
+              <li>Founder risk visibility</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="results">
+        <div id="status-card" class="status-card reveal">
+          <p class="section-kicker">Output</p>
+          <h2>Nothing rendered yet</h2>
+          <p>
+            Submit an idea to render the dossier. Output will include all three scenarios
+            and artifact cards.
+          </p>
+        </div>
+
+        <section id="result-shell" class="hidden">
+          <article class="headline-strip reveal">
+            <div>
+              <p id="project-name" class="critical">PROJECT</p>
+              <span class="badge">FUTURE DOSSIER</span>
+              <p id="present-day-hook" class="summary"></p>
+            </div>
+            <div class="integrity">
+              <p>TARGET YEAR</p>
+              <strong id="future-year">--</strong>
+              <small>Generated with Gemini</small>
+            </div>
+          </article>
+
+          <article class="intel-card reveal">
+            <header>
+              <h3>/// INVESTOR_MEMO</h3>
+              <span>PRE-BUILD CHECKLIST</span>
+            </header>
+            <ul id="investor-memo" class="list"></ul>
+          </article>
+
+          <article class="intel-card reveal">
+            <header>
+              <h3>/// SCENARIO_SELECTOR</h3>
+              <span>SUCCESS / FAILURE / ACQUISITION</span>
+            </header>
+            <div id="scenario-tabs" class="tab-row"></div>
+          </article>
+
+          <section id="scenario-stage" class="hidden">
+            <article class="intel-card reveal">
+              <header>
+                <h3 id="scenario-verdict">Scenario</h3>
+                <span id="scenario-probability">--</span>
+              </header>
+              <p id="scenario-label" class="tags"></p>
+              <div class="dual-grid">
+                <div class="metric-box">
+                  <h4>Timeline</h4>
+                  <ul id="scenario-timeline" class="list"></ul>
+                </div>
+                <div class="metric-box">
+                  <h4>Second-order Consequences</h4>
+                  <ul id="scenario-consequences" class="list"></ul>
+                </div>
+              </div>
+              <div class="metric-box">
+                <h4>Brutal Truths</h4>
+                <ul id="scenario-truths" class="list"></ul>
+              </div>
+            </article>
+
+            <div class="social-grid reveal">
+              <article class="intel-card artifact">
+                <header>
+                  <h3>/// REDDIT_THREAD</h3>
+                  <span id="reddit-meta">r/subreddit</span>
+                </header>
+                <article class="reddit-post-shell">
+                  <div class="reddit-post-head">
+                    <div class="reddit-avatar post-avatar" aria-hidden="true">
+                      <span>r</span>
+                    </div>
+                    <div class="reddit-post-meta">
+                      <strong id="reddit-title">Thread Title</strong>
+                      <span id="reddit-post-byline">u/poster • 5 min ago</span>
+                    </div>
+                    <span class="reddit-menu">•••</span>
+                  </div>
+                  <p id="reddit-op" class="reddit-post-body"></p>
+                  <p id="reddit-thread-summary" class="reddit-thread-summary"></p>
+                </article>
+                <div id="reddit-comments" class="comment-stack"></div>
+              </article>
+
+              <article class="intel-card artifact">
+                <header>
+                  <h3>/// X_TIMELINE</h3>
+                  <span id="tweet-topic">Topic</span>
+                </header>
+                <p id="tweet-summary" class="artifact-dek"></p>
+                <div id="tweet-list" class="comment-stack"></div>
+              </article>
+            </div>
+
+            <div class="artifact-grid reveal">
+              <article class="intel-card artifact">
+                <header>
+                  <h3>/// TECH_PRESS</h3>
+                  <span id="tc-headline">Headline</span>
+                </header>
+                <p id="tc-dek" class="artifact-dek"></p>
+                <p id="tc-lede" class="artifact-dek"></p>
+                <div id="tc-body" class="feed"></div>
+                <blockquote id="tc-quote"></blockquote>
+              </article>
+
+              <article class="intel-card artifact">
+                <header>
+                  <h3>/// GLASSDOOR</h3>
+                  <span id="gd-title">Reviewer</span>
+                </header>
+                <p id="gd-rating" class="tags"></p>
+                <p id="gd-summary"></p>
+                <div class="dual-grid">
+                  <div class="metric-box">
+                    <h4>Pros</h4>
+                    <ul id="gd-pros" class="list"></ul>
+                  </div>
+                  <div class="metric-box">
+                    <h4>Cons</h4>
+                    <ul id="gd-cons" class="list"></ul>
+                  </div>
+                </div>
+                <div class="metric-box">
+                  <h4>Advice to Management</h4>
+                  <p id="gd-advice"></p>
+                </div>
+              </article>
+
+              <article class="intel-card artifact wide">
+                <header>
+                  <h3>/// REGRET_INTERVIEW</h3>
+                  <span id="ri-title">Interview</span>
+                </header>
+                <p id="ri-setup" class="artifact-dek"></p>
+                <div id="ri-exchanges" class="qa-stack"></div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
