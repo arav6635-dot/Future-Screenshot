@@ -63,9 +63,9 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
 
-    const data = await response.json();
+    const data = await safeParseResponse(response);
     if (!response.ok) {
-      throw new Error(data.detail || "Request failed");
+      throw new Error(extractErrorMessage(data) || "Request failed");
     }
 
     renderOverview(data);
@@ -83,7 +83,7 @@ form.addEventListener("submit", async (event) => {
     statusCard.innerHTML = `
       <p class="section-kicker">Output</p>
       <h2>Generation failed</h2>
-      <p>${escapeHtml(error.message)}</p>
+      <p>${escapeHtml(extractErrorMessage(error))}</p>
     `;
   } finally {
     stopLoading();
@@ -146,6 +146,69 @@ function stopLoading() {
   }, 220);
 }
 
+async function safeParseResponse(response) {
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    try {
+      return await response.json();
+    } catch {
+      return null;
+    }
+  }
+  try {
+    return await response.text();
+  } catch {
+    return null;
+  }
+}
+
+function extractErrorMessage(errorLike) {
+  if (!errorLike) {
+    return "Unknown error";
+  }
+
+  if (typeof errorLike === "string") {
+    return errorLike;
+  }
+
+  if (errorLike instanceof Error) {
+    return errorLike.message || "Unknown error";
+  }
+
+  if (typeof errorLike.message === "string") {
+    return errorLike.message;
+  }
+
+  if (typeof errorLike.detail === "string") {
+    return errorLike.detail;
+  }
+
+  if (Array.isArray(errorLike.detail)) {
+    return errorLike.detail
+      .map((entry) => {
+        if (entry?.msg) {
+          const location = Array.isArray(entry.loc) ? entry.loc.join(".") : "field";
+          return `${location}: ${entry.msg}`;
+        }
+        return JSON.stringify(entry);
+      })
+      .join(" | ");
+  }
+
+  if (errorLike.detail && typeof errorLike.detail === "object") {
+    try {
+      return JSON.stringify(errorLike.detail);
+    } catch {
+      return "Request failed";
+    }
+  }
+
+  try {
+    return JSON.stringify(errorLike);
+  } catch {
+    return "Request failed";
+  }
+}
 function renderOverview(data) {
   document.getElementById("project-name").textContent = data.project_name;
   document.getElementById("future-year").textContent = data.future_year;
